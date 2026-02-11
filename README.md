@@ -2,7 +2,25 @@
 
 A modern Android application that allows users to browse video games by genre using the RAWG API. Built with Jetpack Compose and following clean architecture principles.
 
-## Tech Stack
+## 📱 Demo
+
+### App Preview
+![App Demo](demo/gif%20demo.gif)
+
+### Screenshots
+<img src="demo/light%20demo.jpg" width="300" alt="Games List Screen">
+
+## 📦 APK Download
+
+**Ready-to-install APK:** [Download APK](app/build/outputs/apk/debug/app-debug.apk)
+
+> **Note**: You'll need to add your own RAWG API key to `local.properties` and rebuild for the app to work with live data.
+
+**Requirements:**
+- Android 7.0 (API 24) or higher
+- Internet connection for fetching games data
+
+## 🚀 Tech Stack
 
 - **Language**: Kotlin
 - **UI Framework**: Jetpack Compose
@@ -15,7 +33,7 @@ A modern Android application that allows users to browse video games by genre us
 - **Image Loading**: Coil for Compose
 - **Minimum SDK**: 24 (Android 7.0)
 
-## Architecture Choice
+## 🏗️ Architecture Choice
 
 **MVVM (Model-View-ViewModel)** was chosen for this project because:
 
@@ -42,7 +60,7 @@ A modern Android application that allows users to browse video games by genre us
 └─────────────────────────────────────┘
 ```
 
-## Features
+## ✨ Features
 
 ### Games List Screen
 - ✅ Display games with name, image, and rating
@@ -57,7 +75,7 @@ A modern Android application that allows users to browse video games by genre us
 - ✅ Loading and error states
 - ✅ Navigation back to games list
 
-## Setup Instructions
+## ⚙️ Setup Instructions
 
 ### Prerequisites
 - Android Studio (latest version recommended)
@@ -77,7 +95,7 @@ A modern Android application that allows users to browse video games by genre us
 
 4. The `local.properties` file is already in `.gitignore` to keep your API key secure
 
-### Build Instructions
+## 🔧 Build Instructions
 
 1. Clone the repository:
    ```bash
@@ -115,7 +133,7 @@ A modern Android application that allows users to browse video games by genre us
 - **Android SDK**: Ensure Android SDK 35 is installed
 - **Gradle Issues**: Try `./gradlew clean` then rebuild
 
-## Assumptions and Shortcuts
+## 🔍 Assumptions and Shortcuts
 
 ### Genre Selection
 - **Assumption**: Genre is hardcoded to "action" for simplicity
@@ -137,7 +155,7 @@ A modern Android application that allows users to browse video games by genre us
 - **Rationale**: Emphasized functionality and architecture over visual polish
 - **Future Enhancement**: Can add animations, advanced theming, and micro-interactions
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 app/src/main/java/com/example/bosta_test/
@@ -157,7 +175,7 @@ app/src/main/java/com/example/bosta_test/
 └── util/              # Utility functions
 ```
 
-## Testing
+## 🧪 Testing
 
 The project includes focused unit testing for core functionality:
 
@@ -196,7 +214,7 @@ A pre-built debug APK is available for testing:
 - **Requirements**: Android 7.0 (API 24) or higher
 - **Note**: You'll need to add your own RAWG API key to `local.properties` and rebuild for the app to work
 
-## Project Status
+## 📊 Project Status
 
 ✅ **Completed Features:**
 - Games list with pagination
@@ -217,3 +235,29 @@ A pre-built debug APK is available for testing:
 - ✅ README includes tech stack, architecture, and assumptions
 - ✅ Unit tests for core functionality
 - ✅ Modern Material 3 UI design
+
+## 🎯 Technical Assessment Summary
+
+### Architecture Decisions
+- **MVVM Pattern**: Chosen for simplicity and testability over MVI complexity
+- **Single Activity**: Modern Android approach with Compose Navigation
+- **Repository Pattern**: Clean separation between data sources and UI
+- **Immutable UI State**: Predictable state management with sealed classes
+
+### Key Technical Implementations
+- **Search Strategy**: Local filtering for better UX (no API calls on every keystroke)
+- **Pagination**: Automatic loading with proper error handling that preserves existing data
+- **State Management**: Single source of truth with StateFlow for reactive UI updates
+- **Error Handling**: Graceful degradation with user-friendly messages and retry options
+
+### Code Quality Highlights
+- **Dependency Injection**: Hilt for clean, testable architecture
+- **Type Safety**: Sealed classes for UI states, proper null handling
+- **Modern UI**: Material 3 design system with consistent theming
+- **Testing**: Focused unit tests covering critical business logic
+
+### Interview-Ready Features
+- Clean, explainable code structure
+- Proper separation of concerns
+- Modern Android development practices
+- Defensive programming with error boundaries
