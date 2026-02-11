@@ -159,13 +159,15 @@ app/src/main/java/com/example/bosta_test/
 
 ## Testing
 
-The project includes comprehensive unit testing:
+The project includes focused unit testing for core functionality:
 
 ### Unit Tests
-- **ViewModel Tests**: State transitions, error handling, search functionality
-- **Repository Tests**: API integration, error handling, parameter validation  
-- **Mapper Tests**: DTO to UI model conversion, null handling
-- **Utility Tests**: HTML stripping functionality
+- **ViewModel Tests**: 3 essential tests (success, error, search)
+- **Repository Tests**: 2 core tests (success, failure scenarios)  
+- **Mapper Tests**: 4 key tests (mapping and null handling)
+- **Utility Tests**: 4 basic tests (HTML stripping functionality)
+
+**Total: 13 focused tests** covering the most important scenarios.
 
 ### Running Tests
 
@@ -180,16 +182,12 @@ The project includes comprehensive unit testing:
 ./gradlew test
 ```
 
-### Test Structure
-
-```
-app/src/test/java/com/example/bosta_test/
-├── ui/viewmodel/          # ViewModel unit tests
-├── data/
-│   ├── repository/        # Repository unit tests
-│   └── mapper/           # Mapper unit tests
-└── util/                 # Utility function tests
-```
+### Test Coverage
+- ✅ Core business logic
+- ✅ Error handling
+- ✅ Data mapping
+- ✅ Search functionality
+- ✅ Utility functions
 
 ## APK Download
 

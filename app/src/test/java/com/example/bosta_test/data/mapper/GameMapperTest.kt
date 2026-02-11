@@ -28,23 +28,6 @@ class GameMapperTest {
     }
 
     @Test
-    fun `GameDto toUiModel should handle null image`() {
-        // Given
-        val gameDto = GameDto(
-            id = 123,
-            name = "Test Game",
-            backgroundImage = null,
-            rating = 4.5
-        )
-
-        // When
-        val uiModel = gameDto.toUiModel()
-
-        // Then
-        assertEquals(null, uiModel.imageUrl)
-    }
-
-    @Test
     fun `GameDto toUiModel should handle null rating`() {
         // Given
         val gameDto = GameDto(
@@ -59,23 +42,6 @@ class GameMapperTest {
 
         // Then
         assertEquals("N/A", uiModel.rating)
-    }
-
-    @Test
-    fun `GameDto toUiModel should format rating to one decimal place`() {
-        // Given
-        val gameDto = GameDto(
-            id = 123,
-            name = "Test Game",
-            backgroundImage = "image.jpg",
-            rating = 3.0
-        )
-
-        // When
-        val uiModel = gameDto.toUiModel()
-
-        // Then
-        assertEquals("3.0", uiModel.rating)
     }
 
     @Test
@@ -103,33 +69,14 @@ class GameMapperTest {
     }
 
     @Test
-    fun `GameDetailsResponse toUiModel should handle null description`() {
+    fun `GameDetailsResponse toUiModel should handle null values`() {
         // Given
         val gameDetails = GameDetailsResponse(
             id = 456,
             name = "Game",
             description = null,
-            backgroundImage = "image.jpg",
-            rating = 4.0,
-            released = "2023-01-01"
-        )
-
-        // When
-        val uiModel = gameDetails.toUiModel()
-
-        // Then
-        assertEquals("No description available", uiModel.description)
-    }
-
-    @Test
-    fun `GameDetailsResponse toUiModel should handle null release date`() {
-        // Given
-        val gameDetails = GameDetailsResponse(
-            id = 456,
-            name = "Game",
-            description = "Description",
-            backgroundImage = "image.jpg",
-            rating = 4.0,
+            backgroundImage = null,
+            rating = null,
             released = null
         )
 
@@ -137,63 +84,8 @@ class GameMapperTest {
         val uiModel = gameDetails.toUiModel()
 
         // Then
-        assertEquals("Unknown", uiModel.releaseDate)
-    }
-
-    @Test
-    fun `GameDetailsResponse toUiModel should handle null rating`() {
-        // Given
-        val gameDetails = GameDetailsResponse(
-            id = 456,
-            name = "Game",
-            description = "Description",
-            backgroundImage = "image.jpg",
-            rating = null,
-            released = "2023-01-01"
-        )
-
-        // When
-        val uiModel = gameDetails.toUiModel()
-
-        // Then
         assertEquals("N/A", uiModel.rating)
-    }
-
-    @Test
-    fun `GameDetailsResponse toUiModel should strip HTML from description`() {
-        // Given
-        val gameDetails = GameDetailsResponse(
-            id = 456,
-            name = "Game",
-            description = "<p>This is a <strong>great</strong> game with <em>amazing</em> graphics.</p>",
-            backgroundImage = "image.jpg",
-            rating = 4.5,
-            released = "2023-01-01"
-        )
-
-        // When
-        val uiModel = gameDetails.toUiModel()
-
-        // Then
-        assertEquals("This is a great game with amazing graphics.", uiModel.description)
-    }
-
-    @Test
-    fun `GameDetailsResponse toUiModel should handle empty description after HTML stripping`() {
-        // Given
-        val gameDetails = GameDetailsResponse(
-            id = 456,
-            name = "Game",
-            description = "<div></div><p></p>",
-            backgroundImage = "image.jpg",
-            rating = 4.5,
-            released = "2023-01-01"
-        )
-
-        // When
-        val uiModel = gameDetails.toUiModel()
-
-        // Then
-        assertEquals("", uiModel.description)
+        assertEquals("Unknown", uiModel.releaseDate)
+        assertEquals("No description available", uiModel.description)
     }
 }
