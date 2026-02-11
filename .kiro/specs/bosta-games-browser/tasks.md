@@ -20,7 +20,10 @@
 
 
 
-- [ ] 2. Implement data layer foundation
+- [x] 2. Implement data layer foundation
+
+
+
 
 
   - Define API response DTOs (GamesResponse, GameDto, GameDetailsResponse)
@@ -36,7 +39,10 @@
 
 
 
-- [-] 2.1 Write property test for API authentication
+
+- [x] 2.1 Write property test for API authentication
+
+
 
   - **Property 12: API requests include authentication**
   - **Validates: Requirements 11.2**
@@ -51,8 +57,18 @@
   - Define GameUiModel data class
 
 
+
+
   - Define GameDetailsUiModel data class
   - Implement GameDto.toUiModel() mapping function
+
+
+
+
+
+
+
+
 
 
   - Implement GameDetailsResponse.toUiModel() mapping function
@@ -81,6 +97,8 @@
 
 
   - **Property 11: HTML stripping removes all tags**
+
+
   - **Validates: Requirements 8.3**
 
 
@@ -93,6 +111,9 @@
 
 
   - Implement loadGames() function with error handling
+
+
+
   - Implement loadNextPage() function with pagination logic
 
 
