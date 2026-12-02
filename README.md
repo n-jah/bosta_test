@@ -1,5 +1,7 @@
 # Bosta Games Browser
 
+[![Unit tests](https://github.com/n-jah/bosta_test/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/n-jah/bosta_test/actions/workflows/unit-tests.yml)
+
 A modern Android application that allows users to browse video games by genre using the RAWG API. Built with Jetpack Compose and following clean architecture principles.
 
 ## 📱 Demo
